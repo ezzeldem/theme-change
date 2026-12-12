@@ -1,7 +1,7 @@
 <header class="l-header">
   <div class="l-header__inner u-container">
     <a class="l-header__brand" routerLink="/" [attr.aria-label]="'COMMON.HOME_LINK' | t">
-      <img class="l-header__logo" [src]="theme.imageUrl('logos/logo.svg')" width="32" height="32" alt="" />
+      <img class="l-header__logo" appThemeImage="logos/logo.svg" width="32" height="32" alt="" />
       <span>{{ 'COMMON.APP_NAME' | t }}</span>
     </a>
 

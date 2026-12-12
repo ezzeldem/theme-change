@@ -6,13 +6,13 @@ import { filter } from 'rxjs';
 import { LANGUAGE_NAMES, LanguageService } from '../../core/i18n/language.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { NAV_LINKS } from '../../core/navigation/nav-links';
-import { ThemeService } from '../../core/theme/theme.service';
 import { Icon } from '../../shared/components/icon/icon';
+import { ThemeImage } from '../../shared/directives/theme-image';
 
 /** Site header: brand, main navigation (a disclosure menu on small screens) and the language switch. */
 @Component({
   selector: 'app-header',
-  imports: [RouterLink, RouterLinkActive, TranslatePipe, Icon],
+  imports: [RouterLink, RouterLinkActive, TranslatePipe, Icon, ThemeImage],
   templateUrl: './header.html',
   styleUrl: './header.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -20,7 +20,6 @@ import { Icon } from '../../shared/components/icon/icon';
 })
 export class Header {
   protected readonly language = inject(LanguageService);
-  protected readonly theme = inject(ThemeService);
   protected readonly languageNames = LANGUAGE_NAMES;
   protected readonly links = NAV_LINKS;
   protected readonly menuOpen = signal(false);

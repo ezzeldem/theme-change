@@ -1,10 +1,17 @@
-// The website's theme. Change it after the build, then refresh the page (an open page also picks it up
-// on its next page change). To switch: comment out the active line and uncomment another (Ctrl+/ in VS Code).
-// A theme is a folder in assets/themes/: add a new theme's folder there, then its line here.
-// "theme": "" uses the files in assets/scss/theme/ and assets/project-images/ (the copy method).
+// The website's theme, chosen after the build. Save, then refresh the page
+// (a page that is already open also switches on its next page change).
 {
-  "theme": "original-theme"
-  // "theme": "ocean-theme"
-  // "theme": "forest-theme"
-  // "theme": "royal-theme"
+  "theme": "original-theme",
+  "version": "1"
+
+  // ── Themes: copy a name (with its quotes) and paste it over the value of "theme" above ──
+  //   "original-theme"   blue
+  //   "ocean-theme"      teal
+  //   "forest-theme"     green
+  //   "royal-theme"      purple
+  //   ""                 the files in assets/scss/theme/ and assets/project-images/ (the copy method)
+  //
+  // A new theme = a folder in assets/themes/: add its name to the list above.
+  // "version": change it (e.g. "2") after editing a theme's files in place, so no browser keeps the old copy.
+  // A mistake here never breaks the site: it shows the active theme and says why in the browser console (F12).
 }

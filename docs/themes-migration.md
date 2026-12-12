@@ -132,11 +132,11 @@ src/assets/project-images/
 
 | فين | ممنوع ❌ | الصح ✅ |
 |---|---|---|
-| TypeScript | `import logo from '.../logo.svg'` | `theme.imageUrl('logos/logo.svg')` |
-| الـ template | `<img src="assets/project-images/hero.svg">` | `<img [src]="theme.imageUrl('hero.svg')">` |
+| TypeScript | `import logo from '.../logo.svg'` | `<img appThemeImage="logos/logo.svg">` في الـ template |
+| الـ template | `<img src="assets/project-images/hero.svg">` | `<img appThemeImage="hero.svg">` |
 | SCSS | `background: url('.../hero.svg')` | انقل القاعدة لـ `custom.theme.css` في كل ثيم |
 
-> ⚠️ المسار الثابت `assets/project-images/...` في الـ template **مش غلط مع البلجن**، لكنه **مش هيتبدّل** مع ملف الإعداد في المرحلة 3. لازم يبقى `theme.imageUrl(...)`.
+> ⚠️ المسار الثابت `assets/project-images/...` في الـ template **مش غلط مع البلجن**، لكنه **مش هيتبدّل** مع ملف الإعداد في المرحلة 3. لازم يبقى `appThemeImage` (الخطوة 3-7).
 
 #### 3. تلاقي الصور اللي محتاجة تتغيّر
 
@@ -167,14 +167,27 @@ src/assets/themes/original-theme/
 اعمل `src/assets/theme.config.jsonc`:
 
 ```jsonc
-// The website's theme. Change it after the build, then refresh the page (an open page also picks it up
-// on its next page change). To switch: comment out the active line and uncomment another (Ctrl+/ in VS Code).
-// A theme is a folder in assets/themes/: add a new theme's folder there, then its line here.
-// "theme": "" uses the files in assets/scss/theme/ and assets/project-images/ (the copy method).
+// The website's theme, chosen after the build. Save, then refresh the page
+// (a page that is already open also switches on its next page change).
 {
-  "theme": "original-theme"
+  "theme": "original-theme",
+  "version": "1"
+
+  // ── Themes: copy a name (with its quotes) and paste it over the value of "theme" above ──
+  //   "original-theme"   blue
+  //   "ocean-theme"      teal
+  //   "forest-theme"     green
+  //   "royal-theme"      purple
+  //   ""                 the files in assets/scss/theme/ and assets/project-images/ (the copy method)
+  //
+  // A new theme = a folder in assets/themes/: add its name to the list above.
+  // "version": change it (e.g. "2") after editing a theme's files in place, so no browser keeps the old copy.
+  // A mistake here never breaks the site: it shows the active theme and says why in the browser console (F12).
 }
 ```
+
+- **عشان تبدّل:** انسخ اسم من القائمة (بعلامات التنصيص) والصقه مكان قيمة `"theme"`، وسيب الفاصلة اللي بعده.
+- **`"version"`:** غيّره لرقم جديد كل ما تعدّل ملفات ثيم موجود في مكانها، عشان محدش يفضل شايف النسخة القديمة من الكاش.
 
 ### 3-3. angular.json
 
@@ -229,7 +242,7 @@ src/assets/themes/original-theme/
 اعمل `src/app/core/theme/theme.service.ts` وحط فيه الكود ده كامل:
 
 <details>
-<summary>اضغط هنا عشان تشوف الكود (حوالي 220 سطر)</summary>
+<summary>اضغط هنا عشان تشوف الكود (حوالي 330 سطر)</summary>
 
 ```ts
 import { DOCUMENT } from '@angular/common';
@@ -238,10 +251,43 @@ import { NavigationEnd, Router } from '@angular/router';
 import { filter, skip } from 'rxjs';
 
 /**
- * Edited after the build: `assets/theme.config.jsonc` → `{ "theme": "<folder name under assets/themes/>" }`.
+ * Edited after the build: `assets/theme.config.jsonc` →
+ * `{ "theme": "<folder name under assets/themes/>", "version": "<any short text>" }`.
  * JSON with comments, so the other theme names can sit in it as commented-out lines.
  */
 const CONFIG_URL = 'assets/theme.config.jsonc';
+
+/** How long one step (reading the config file, loading a theme's files) may take before we give up on it. */
+const TIMEOUT_MS = 5000;
+
+/** The theme this tab already loaded (sessionStorage: kept while the tab is open, gone when it closes). */
+const SESSION_KEY = 'app.theme';
+
+/** A theme name is a folder name only: no slashes or dots, so it can never point outside assets/themes/. */
+const THEME_NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+/** The version goes into a URL (`?v=`), so it is kept short and plain. */
+const VERSION = /^[\w.-]{1,32}$/;
+
+/** The active theme folder that index.html links to (front-end-rules: swapped by copying files). */
+const ACTIVE_FOLDER = 'assets/scss/theme/';
+const ACTIVE_IMAGES = 'assets/project-images/';
+const ACTIVE_THEME_HREF = /^assets\/scss\/theme\/(.+)$/;
+
+/** Which theme to show. `name: null` = the active folder. */
+interface ThemeChoice {
+  readonly name: string | null;
+  /** Added as `?v=` to the theme's files, so a theme whose files were edited in place is not served from an old cache. */
+  readonly version: string | null;
+}
+
+const ACTIVE: ThemeChoice = { name: null, version: null };
+
+interface ThemeLink {
+  link: HTMLLinkElement;
+  /** The path inside the theme folder, e.g. `colors/colors.base.theme.css`. */
+  readonly file: string;
+}
 
 /**
  * Turns the hand-edited JSONC into plain JSON: removes whole-line `//` comments, `/* *\/` blocks and a
@@ -255,75 +301,70 @@ function toPlainJson(text: string): string {
     .replace(/,(\s*[}\]])/g, '$1');
 }
 
-/** The theme name this tab already loaded (sessionStorage: kept while the tab is open, gone when it closes). */
-const SESSION_KEY = 'app.theme';
-
-/** A theme name is a folder name only: no slashes or dots, so it can never point outside assets/themes/. */
-const THEME_NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-
-/** The active theme folder that index.html links to (front-end-rules: swapped by copying files). */
-const ACTIVE_FOLDER = 'assets/scss/theme/';
-const ACTIVE_THEME_HREF = /^assets\/scss\/theme\/(.+)$/;
-
-interface ThemeConfig {
-  readonly theme?: unknown;
+function sameChoice(a: ThemeChoice, b: ThemeChoice): boolean {
+  return a.name === b.name && a.version === b.version;
 }
 
-interface ThemeLink {
-  link: HTMLLinkElement;
-  /** The path inside the theme folder, e.g. `colors/colors.base.theme.css`. */
-  readonly file: string;
+/** Short warnings for whoever edits the config file. Only theme names and file names, never user data (SAFE-08). */
+function warn(message: string): void {
+  console.warn(`[theme] ${message}`);
 }
 
 /**
  * The theme, read from `assets/theme.config.jsonc` so it can be changed after the build.
  *
  * index.html keeps the four theme <link>s `disabled`, so the browser downloads nothing before we know the theme.
- * - First visit in a tab: read the config file, load that theme (or the active folder `assets/scss/theme/`
- *   when the name is empty or no such theme exists), and remember the name in sessionStorage.
+ * - First visit in a tab: read the config file, load that theme, and remember the choice in sessionStorage.
  * - Later visits in the same tab: load the remembered theme at once, without waiting for the config file.
  * - While the site is open: the config file is checked again on every page change and when the tab
- *   comes back into view. A new name switches the theme live: the new files load first, then the old
- *   ones are removed, so the page is never shown without its colours.
+ *   comes back into view. A new name or version switches the theme live: the new files load first,
+ *   then the old ones are removed, so the page is never shown without its colours.
+ *
+ * It never leaves the site broken: a theme is used only when ALL its four files load within the time limit;
+ * otherwise (missing file, wrong name, broken config file, server too slow) the active folder is used.
  */
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
   private readonly document = inject(DOCUMENT);
   private readonly router = inject(Router);
 
-  /** The theme folder under assets/themes/, or null for the active folder. */
-  private readonly folder = signal<string | null>(null);
+  private readonly current = signal<ThemeChoice>(ACTIVE);
   private links: ThemeLink[] = [];
   private checking: Promise<void> | null = null;
 
   /** `imageUrl('hero.svg')` → the current theme's image, or the active copy. Updates when the theme changes. */
   imageUrl(file: string): string {
-    const folder = this.folder();
-    return folder ? `assets/themes/${folder}/project-images/${file}` : `assets/project-images/${file}`;
+    const { name, version } = this.current();
+    return name ? `assets/themes/${name}/project-images/${file}${this.query(version)}` : this.activeImageUrl(file);
   }
 
-  /** Runs once, from provideAppInitializer, before the first page is drawn. Never throws. */
+  /** The same image in the active folder: what the theme-image directive shows when a theme lacks the file. */
+  activeImageUrl(file: string): string {
+    return ACTIVE_IMAGES + file;
+  }
+
+  /** Runs once, from provideAppInitializer, before the first page is drawn. Never throws, never waits forever. */
   async load(): Promise<void> {
     this.links = this.findThemeLinks();
     const remembered = this.readSession();
 
-    if (remembered !== undefined) {
+    if (remembered) {
       await this.apply(remembered);
       void this.checkForChange(false); // in the background, reusing the preloaded request: the page is not kept waiting
     } else {
-      await this.apply(await this.readConfiguredName());
+      await this.apply(await this.readConfig());
     }
 
     this.watchForChanges();
   }
 
-  /** Reads the config file again and switches the theme if its name changed. */
+  /** Reads the config file again and switches the theme if its name or version changed. */
   private checkForChange(fresh = true): Promise<void> {
     this.checking ??= (async () => {
       try {
-        const name = await this.readConfiguredName(fresh);
-        if (name !== this.folder()) {
-          await this.apply(name);
+        const wanted = await this.readConfig(fresh);
+        if (!sameChoice(wanted, this.current())) {
+          await this.apply(wanted);
         }
       } finally {
         this.checking = null;
@@ -345,33 +386,36 @@ export class ThemeService {
     });
   }
 
-  /** Shows theme `name` (null = the active folder). Falls back to the active folder when that theme is missing. */
-  private async apply(name: string | null): Promise<void> {
-    let shown = name;
-    if (!name || !(await this.swapLinks(`assets/themes/${name}/theme/`))) {
-      shown = null;
-      await this.swapLinks(ACTIVE_FOLDER);
+  /** Shows the chosen theme. Falls back to the active folder when that theme cannot be loaded completely. */
+  private async apply(choice: ThemeChoice): Promise<void> {
+    let shown = choice;
+    if (choice.name) {
+      const folder = `assets/themes/${choice.name}/theme/`;
+      if (!(await this.swapLinks(folder, choice.version))) {
+        warn(`"${choice.name}" could not be loaded completely (a file is missing or too slow): using the active theme.`);
+        shown = ACTIVE;
+      }
     }
-    this.folder.set(shown);
+    if (!shown.name) {
+      await this.swapLinks(ACTIVE_FOLDER, null);
+    }
+    this.current.set(shown);
     this.setFavicon(shown);
     this.writeSession(shown);
   }
 
   /**
-   * Points the theme links at `folder` and waits until its files have loaded.
+   * Points the theme links at `folder` and waits until ALL its files have loaded (or the time limit passed).
    * The first time the links are only `disabled`, so they are enabled in place. Later, each link gets a
-   * new copy right after it; the old one is removed only once the new files loaded (no flash, and
-   * custom.theme.css stays the last stylesheet). Resolves false when the colours file is missing.
+   * new copy right after it; the old one is removed only once every new file loaded (no flash, and
+   * custom.theme.css stays the last stylesheet). Resolves false when any file failed or was too slow.
    */
-  private async swapLinks(folder: string): Promise<boolean> {
+  private async swapLinks(folder: string, version: string | null): Promise<boolean> {
     const firstTime = this.links.every(({ link }) => link.disabled);
     const next = this.links.map(({ link, file }) => {
       const target = firstTime ? link : (link.cloneNode() as HTMLLinkElement);
-      const loaded = new Promise<boolean>((resolve) => {
-        target.addEventListener('load', () => resolve(true), { once: true });
-        target.addEventListener('error', () => resolve(false), { once: true });
-      });
-      target.setAttribute('href', folder + file);
+      const loaded = this.whenLoaded(target);
+      target.setAttribute('href', folder + file + this.query(version));
       target.disabled = false;
       if (!firstTime) {
         link.after(target);
@@ -379,7 +423,7 @@ export class ThemeService {
       return { link, target, file, loaded };
     });
 
-    const ok = (await Promise.all(next.map(({ loaded }) => loaded)))[0] ?? false;
+    const ok = (await Promise.all(next.map(({ loaded }) => loaded))).every(Boolean);
 
     if (firstTime) {
       return ok;
@@ -393,7 +437,22 @@ export class ThemeService {
     return true;
   }
 
-  private async readConfiguredName(fresh = false): Promise<string | null> {
+  /** true when the stylesheet loaded, false when it failed or did not answer within TIMEOUT_MS. */
+  private whenLoaded(link: HTMLLinkElement): Promise<boolean> {
+    return new Promise<boolean>((resolve) => {
+      const timer = setTimeout(() => resolve(false), TIMEOUT_MS);
+      const done = (ok: boolean) => {
+        clearTimeout(timer);
+        resolve(ok);
+      };
+      link.addEventListener('load', () => done(true), { once: true });
+      link.addEventListener('error', () => done(false), { once: true });
+    });
+  }
+
+  /** The theme the config file asks for. Any problem → the active folder, with a warning that says why. */
+  private async readConfig(fresh = false): Promise<ThemeChoice> {
+    let text: string;
     try {
       // the first read is the same request as the <link rel="preload"> in index.html, so it is fetched once;
       // later reads ask the server again (a tiny 304 when nothing changed)
@@ -401,16 +460,33 @@ export class ThemeService {
         mode: 'cors',
         credentials: 'same-origin',
         cache: fresh ? 'no-cache' : 'default',
+        signal: AbortSignal.timeout(TIMEOUT_MS),
       });
       if (!response.ok) {
-        return null;
+        warn(`${CONFIG_URL} was not found (${response.status}): using the active theme.`);
+        return ACTIVE;
       }
-      const config = JSON.parse(toPlainJson(await response.text())) as ThemeConfig;
-      const name = typeof config.theme === 'string' ? config.theme.trim() : '';
-      return THEME_NAME.test(name) ? name : null;
+      text = await response.text();
     } catch {
-      return null;
+      warn(`${CONFIG_URL} could not be read (no answer within ${TIMEOUT_MS / 1000}s): using the active theme.`);
+      return ACTIVE;
     }
+
+    let config: { theme?: unknown; version?: unknown };
+    try {
+      config = JSON.parse(toPlainJson(text)) as typeof config;
+    } catch {
+      warn(`${CONFIG_URL} is not valid (check the braces and that only one "theme" line is not commented): using the active theme.`);
+      return ACTIVE;
+    }
+
+    const name = typeof config.theme === 'string' ? config.theme.trim() : '';
+    const version = typeof config.version === 'string' || typeof config.version === 'number' ? String(config.version).trim() : '';
+    if (name && !THEME_NAME.test(name)) {
+      warn(`"${name.slice(0, 40)}" is not a theme folder name (lowercase letters, digits and "-" only): using the active theme.`);
+      return ACTIVE;
+    }
+    return { name: name || null, version: name && VERSION.test(version) ? version : null };
   }
 
   private findThemeLinks(): ThemeLink[] {
@@ -421,29 +497,36 @@ export class ThemeService {
     });
   }
 
-  private setFavicon(name: string | null): void {
+  private setFavicon({ name, version }: ThemeChoice): void {
     const href = name
-      ? `assets/themes/${name}/project-images/logos/favicon.ico`
-      : 'assets/project-images/logos/favicon.ico';
+      ? `assets/themes/${name}/project-images/logos/favicon.ico${this.query(version)}`
+      : `${ACTIVE_IMAGES}logos/favicon.ico`;
     this.document.querySelector<HTMLLinkElement>('link[rel="icon"]')?.setAttribute('href', href);
   }
 
-  /** undefined = nothing remembered yet; null = the active folder. Only the theme name is stored. */
-  private readSession(): string | null | undefined {
+  private query(version: string | null): string {
+    return version ? `?v=${encodeURIComponent(version)}` : '';
+  }
+
+  /** null = nothing remembered yet. Only the theme name and version are stored, and checked again when read. */
+  private readSession(): ThemeChoice | null {
     try {
-      const value = sessionStorage.getItem(SESSION_KEY);
-      if (value === null) {
-        return undefined;
+      const raw = sessionStorage.getItem(SESSION_KEY);
+      if (raw === null) {
+        return null;
       }
-      return THEME_NAME.test(value) ? value : null;
+      const saved = JSON.parse(raw) as { name?: unknown; version?: unknown };
+      const name = typeof saved.name === 'string' && THEME_NAME.test(saved.name) ? saved.name : null;
+      const version = typeof saved.version === 'string' && VERSION.test(saved.version) ? saved.version : null;
+      return { name, version: name ? version : null };
     } catch {
-      return undefined;
+      return null;
     }
   }
 
-  private writeSession(name: string | null): void {
+  private writeSession(choice: ThemeChoice): void {
     try {
-      sessionStorage.setItem(SESSION_KEY, name ?? '');
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify(choice));
     } catch {
       // storage blocked (private mode): the theme still works, it is only read from the config file each visit
     }
@@ -488,24 +571,72 @@ export const appConfig: ApplicationConfig = {
 
 > **لو المشروع مفيهوش Router**، امسح `watchForChanges` كله ما عدا `visibilitychange`.
 
-### 3-7. استخدمه في الصور
+### 3-7. الصور: directive `appThemeImage`
 
-في كل كومبوننت فيه صورة عميل:
+اعمل `src/app/shared/directives/theme-image.ts`:
 
 ```ts
+import { Directive, computed, inject, input, signal } from '@angular/core';
+
 import { ThemeService } from '../../core/theme/theme.service';
 
-export class HomePage {
-  protected readonly theme = inject(ThemeService);
+/**
+ * A client image that follows the theme: `<img appThemeImage="hero.svg" …>`.
+ * Shows `assets/themes/<theme>/project-images/<file>`; when that theme has no such file, it shows the
+ * same file from the active folder (`assets/project-images/`) instead of a broken image.
+ */
+@Directive({
+  selector: 'img[appThemeImage]',
+  host: {
+    '[src]': 'src()',
+    '(error)': 'useActiveCopy()',
+  },
+})
+export class ThemeImage {
+  private readonly theme = inject(ThemeService);
+
+  /** The path inside project-images/, e.g. `hero.svg` or `logos/logo.svg`. */
+  readonly appThemeImage = input.required<string>();
+
+  /** The theme image that failed to load, if any: only that exact URL is replaced, so a later theme is tried again. */
+  private readonly brokenUrl = signal<string | null>(null);
+
+  protected readonly src = computed(() => {
+    const file = this.appThemeImage();
+    const url = this.theme.imageUrl(file);
+    return url === this.brokenUrl() ? this.theme.activeImageUrl(file) : url;
+  });
+
+  protected useActiveCopy(): void {
+    const file = this.appThemeImage();
+    const url = this.theme.imageUrl(file);
+    // the active copy itself failing is left as it is: there is nothing further to fall back to
+    if (url !== this.theme.activeImageUrl(file)) {
+      this.brokenUrl.set(url);
+    }
+  }
 }
 ```
 
-```html
-<img [src]="theme.imageUrl('hero.svg')" width="480" height="360" alt="…">
-<img [src]="theme.imageUrl('logos/logo.svg')" width="32" height="32" alt="">
+وفي كل كومبوننت فيه صورة عميل، ضيفها في `imports`:
+
+```ts
+import { ThemeImage } from '../../shared/directives/theme-image';
+
+@Component({
+  imports: [ThemeImage /* , … */],
+  …
+})
+export class HomePage {}
 ```
 
-`imageUrl` بيقرا من signal، فالصور بتتغيّر لوحدها لما الثيم يتبدّل، حتى مع `OnPush`.
+```html
+<img appThemeImage="hero.svg" width="480" height="360" alt="…">
+<img appThemeImage="logos/logo.svg" width="32" height="32" alt="">
+```
+
+- **الصورة بتتغيّر لوحدها** لما الثيم يتبدّل، حتى مع `OnPush`، لأنها بتقرا من signal.
+- **لو الثيم ناقصه الصورة،** بتظهر نسخة الفولدر الشغال بدل صورة مكسورة.
 
 ---
 
@@ -521,9 +652,9 @@ node ~/.claude/plugins/cache/front-end-rules/front-end-rules/0.5.0/scripts/scaff
 
 1. **حط صور العميل** في `src/assets/themes/client-a-theme/project-images/`، بنفس الأسماء بالظبط.
 2. **لو عنده خط أو تعديل خاص بيه،** في `fonts.theme.css` و`custom.theme.css` بتوع الثيم ده.
-3. **ضيف سطره** في `src/assets/theme.config.jsonc`:
+3. **ضيف اسمه للقائمة** في `src/assets/theme.config.jsonc`:
    ```jsonc
-   // "theme": "client-a-theme"
+   //   "client-a-theme"   client A
    ```
 
 > 💡 **اختبر اللون قبل ما تعتمده:** النص الأبيض على `--main-color` محتاج تباين **4.5 أو أكتر**، و`--main-50` (البذرة + 39%) لازم يطلع فاتح. اللون الغامق أوي بيطلّع خلفيات فاقعة، فقلّل التشبّع. التفاصيل في [themes.md](themes.md) الجزء 4.
@@ -563,7 +694,13 @@ node serve-dist.js dist/<اسم المشروع>/browser 4200
 | 5 | اكتب اسم مش موجود (`"not-there"`) | الموقع ماوقعش، ورجع للفولدر الشغال |
 | 6 | سيب فاصلة بعد الاسم (`"ocean-theme",`) | لسه شغال عادي |
 | 7 | حط `"theme": ""` وانسخ ثيم فوق `assets/scss/theme/` و`assets/project-images/` | الثيم المنسوخ ظهر (الطريقة القديمة) |
-| 8 | في الـ Console: `sessionStorage.getItem('app.theme')` | اسم الثيم الحالي |
+| 8 | في الـ Console: `sessionStorage.getItem('app.theme')` | اسم الثيم الحالي ورقم النسخة |
+| 9 | اعمل فولدر ثيم فيه `colors.base.theme.css` بس، واختاره | الثيم **مااتقبلش**، والموقع على الفولدر الشغال بألوانه كاملة، ورسالة `[theme]` في الـ Console |
+| 10 | امسح `hero.svg` من ثيم واختاره | ألوان الثيم ظهرت، والصورة الرئيسية من الفولدر الشغال، مش مكسورة |
+| 11 | امسح الفاصلة اللي بعد الاسم وسيب سطر `"version"` | الفولدر الشغال، ورسالة إن الملف مش سليم |
+| 12 | غيّر `"version"` والموقع مفتوح، وانتقل لصفحة | عناوين ملفات الثيم في الـ Network بقت `?v=` بالرقم الجديد |
+
+> **عشان تختبر السيرفر البطيء:** ثيم ملفاته مابتردش لازم يظهر الموقع بالفولدر الشغال بعد حوالي 5 ثواني، مش صفحة بيضا. أسهل طريقة إنك تخلي سيرفر تجربة مايردّش على مسار فيه `/slow-theme/`.
 
 ---
 
@@ -572,6 +709,7 @@ node serve-dist.js dist/<اسم المشروع>/browser 4200
 | على السيرفر | ليه |
 |---|---|
 | `theme.config.jsonc` بـ `Cache-Control: no-cache` | التغيير يظهر على طول |
+| ملفات `assets/themes/` عادي في الكاش | تغيير `"version"` بيغيّر عناوينها، فالجديد بيتجاب |
 | `.jsonc` مسموح، ونوعه `application/json` | بعض السيرفرات (زي IIS) بترفض الامتدادات اللي متعرفهاش |
 | أي مسار مش ملف يرجّع `index.html` | الصفحات الداخلية تفتح من العنوان مباشرة |
 | فولدر `assets/themes/` يترفع كامل | فيه كل الثيمات |
@@ -589,7 +727,9 @@ node serve-dist.js dist/<اسم المشروع>/browser 4200
 | نسيت `disabled` على الروابط | المتصفح بيحمّل ثيمين | ضيف `disabled` على الأربعة |
 | نسيت `preload` | الموقع أبطأ شوية في الفتح | ضيف سطر الـ `preload` |
 | غيّرت مسار الروابط في `index.html` | `ThemeService` مش لاقيها، والثيم مش بيتغيّر | المسار يبدأ بـ `assets/scss/theme/`، أو عدّل `ACTIVE_THEME_HREF` |
-| صورة بـ `src="assets/project-images/..."` | الصورة مش بتتغيّر مع الثيم | `[src]="theme.imageUrl('...')"` |
+| صورة بـ `src="assets/project-images/..."` | الصورة مش بتتغيّر مع الثيم | `appThemeImage="..."` |
+| عدّلت ملفات ثيم ومغيّرتش `"version"` | ناس كتير لسه شايفة القديم | رقم جديد في `"version"` |
+| ثيم جاي من برّه اترفع من غير مراجعة | `custom.theme.css` بيقبل أي CSS، وممكن يغيّر شكل أي حاجة | راجعه زي الكود، وشغّل الفحوصات (5-1) |
 | صورة اسمها مختلف في ثيم | الصورة مش بتظهر في الثيم ده | نفس الأسماء في كل الثيمات |
 | ملف الإعداد مش في `assets` في `angular.json` | مش موجود في البيلد، والموقع على الفولدر الشغال دايمًا | ضيف العنصر من 3-3 |
 | بتختبر على `ng serve` بس | مش بتختبر اللي هيترفع فعلًا | اختبر على `dist` (5-2) |
@@ -600,12 +740,12 @@ node serve-dist.js dist/<اسم المشروع>/browser 4200
 ## الملخص في سطور
 
 1. **المشروع قابل للثيم:** `/front-end-rules:init` لو جديد، أو `/front-end-rules:scan scss` وبعدها `/front-end-rules:fix scss` لو موجود.
-2. **الصور:** تتنقل لـ `project-images/`، وتتطلب بـ `theme.imageUrl()`.
+2. **الصور:** تتنقل لـ `project-images/`، وتتكتب بـ `appThemeImage` (الخطوة 3-7).
 3. **`src/assets/themes/<الاسم>/`:** ثيم واحد على الأقل.
 4. **`src/assets/theme.config.jsonc`.**
 5. **`angular.json`:** عنصر ملف الإعداد في `assets`، و`inlineCritical: false`.
 6. **`index.html`:** سطر `preload`، و`disabled` على روابط الثيم الأربعة.
-7. **`theme.service.ts`:** الكود كامل.
+7. **`theme.service.ts` و`theme-image.ts`:** الكود كامل.
 8. **`app.config.ts`:** `provideAppInitializer(() => inject(ThemeService).load())`.
-9. **الثيمات:** `scaffold.js add-theme` لكل عميل، وتضيف صوره وسطره في ملف الإعداد.
+9. **الثيمات:** `scaffold.js add-theme` لكل عميل، وتضيف صوره واسمه لقائمة ملف الإعداد.
 10. **البيلد والفحوصات والجدول في 5-2، وبعدين الرفع.**

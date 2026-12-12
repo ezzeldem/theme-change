@@ -1,10 +1,10 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
-import { ThemeService } from '../../core/theme/theme.service';
 import { Card } from '../../shared/components/card/card';
 import { Icon, IconName } from '../../shared/components/icon/icon';
+import { ThemeImage } from '../../shared/directives/theme-image';
 
 interface Feature {
   readonly icon: IconName;
@@ -19,13 +19,12 @@ interface Stat {
 
 @Component({
   selector: 'app-home-page',
-  imports: [RouterLink, TranslatePipe, Card, Icon],
+  imports: [RouterLink, TranslatePipe, Card, Icon, ThemeImage],
   templateUrl: './home.html',
   styleUrl: './home.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomePage {
-  protected readonly theme = inject(ThemeService);
 
   protected readonly features: readonly Feature[] = [
     { icon: 'star', titleKey: 'HOME.FEATURES.QUALITY_TITLE', textKey: 'HOME.FEATURES.QUALITY_TEXT' },
