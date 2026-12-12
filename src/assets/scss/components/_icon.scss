@@ -1,0 +1,26 @@
+@charset "UTF-8";
+
+// @dependencies: tools/mixins/_dir.mixin.scss
+
+@use "../tools" as *;
+
+/// c-icon — inline SVG icon (Angular: app-icon). Sized by the font size around it (1em).
+/// Variant: c-icon-mirror flips a directional icon (arrow) in right-to-left pages.
+.c-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  inline-size: 1em;
+  block-size: 1em;
+
+  &__svg {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  &-mirror {
+    @include dir(rtl) {
+      scale: -1 1;
+    }
+  }
+}

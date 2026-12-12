@@ -1,0 +1,60 @@
+<section class="p-home__hero" aria-labelledby="home-title">
+  <div class="p-home__hero-inner u-container">
+    <div class="p-home__hero-text">
+      <p class="p-home__eyebrow">{{ 'HOME.EYEBROW' | t }}</p>
+      <h1 id="home-title" class="p-home__title">{{ 'HOME.TITLE' | t }}</h1>
+      <p class="p-home__lead">{{ 'HOME.LEAD' | t }}</p>
+      <div class="p-home__actions">
+        <a class="c-button" routerLink="/services">
+          {{ 'HOME.CTA_PRIMARY' | t }}
+          <app-icon name="arrow" class="c-icon-mirror" />
+        </a>
+        <a class="c-button c-button-outline" routerLink="/contact">{{ 'HOME.CTA_SECONDARY' | t }}</a>
+      </div>
+    </div>
+
+    <img
+      class="p-home__illustration"
+      [src]="theme.imageUrl('hero.svg')"
+      width="480"
+      height="360"
+      fetchpriority="high"
+      [attr.alt]="'HOME.HERO_ALT' | t"
+    />
+  </div>
+</section>
+
+<section class="c-section" aria-labelledby="home-features-title">
+  <div class="u-container">
+    <div class="c-section__head">
+      <h2 id="home-features-title" class="c-section__title">{{ 'HOME.FEATURES_TITLE' | t }}</h2>
+    </div>
+    <div class="c-grid">
+      @for (feature of features; track feature.titleKey) {
+        <app-card [icon]="feature.icon" [titleKey]="feature.titleKey" [textKey]="feature.textKey" />
+      }
+    </div>
+  </div>
+</section>
+
+<section class="c-section c-section-muted" aria-labelledby="home-stats-title">
+  <div class="u-container">
+    <h2 id="home-stats-title" class="u-sr-only">{{ 'HOME.STATS_TITLE' | t }}</h2>
+    <dl class="p-home__stats">
+      @for (stat of stats; track stat.labelKey) {
+        <div class="p-home__stat">
+          <dt class="p-home__stat-label">{{ stat.labelKey | t }}</dt>
+          <dd class="p-home__stat-value">{{ stat.value }}</dd>
+        </div>
+      }
+    </dl>
+  </div>
+</section>
+
+<section class="c-section" aria-labelledby="home-cta-title">
+  <div class="p-home__cta u-container">
+    <h2 id="home-cta-title" class="p-home__cta-title">{{ 'HOME.CTA_TITLE' | t }}</h2>
+    <p class="p-home__cta-text">{{ 'HOME.CTA_TEXT' | t }}</p>
+    <a class="c-button c-button-secondary" routerLink="/contact">{{ 'HOME.CTA_BUTTON' | t }}</a>
+  </div>
+</section>

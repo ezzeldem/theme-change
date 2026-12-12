@@ -1,0 +1,11 @@
+# front-end-rules: working files stay local to this machine; the reports and plans show in git changes.
+*
+!*/
+!.gitignore
+!summary.md
+!*/report.md
+!*/plan.md
+!*/fix-summary.md
+# scratch: the whole folder stays hidden, whatever is copied into it (phase snapshots hold their own .front-end-rules/ copies,
+# with a .gitignore and plan.md of their own — an excluded folder is never read, so nothing in it can come back)
+/tmp/

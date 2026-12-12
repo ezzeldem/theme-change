@@ -1,0 +1,45 @@
+@charset "UTF-8";
+
+// Reset (AXIS Generic): browser defaults and the one reduced-motion block of the project, the only place `!important` is
+// allowed (R-20). Element, universal and attribute selectors only; never a class or an ID. Generic sets no font value.
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+// the one place !important is allowed: users who ask for less motion get none
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

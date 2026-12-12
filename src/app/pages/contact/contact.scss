@@ -1,0 +1,73 @@
+@charset "UTF-8";
+
+// @dependencies: tools/functions/_px-to-rem.function.scss
+// @dependencies: tools/mixins/_media-query.mixin.scss
+
+@use "tools" as *;
+
+.p-contact {
+  &__inner {
+    display: grid;
+    gap: px(32);
+
+    @include mq(min, w, md) {
+      grid-template-columns: 1fr 1.5fr;
+      align-items: start;
+    }
+  }
+
+  &__title {
+    font-size: var(--fs-2xl);
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: px(20);
+    margin-block-start: px(20);
+  }
+
+  &__label {
+    display: flex;
+    align-items: center;
+    gap: px(8);
+    color: var(--neutral-600);
+    font-weight: var(--fw-600);
+  }
+
+  &__icon {
+    color: var(--main-700);
+    font-size: px(20);
+  }
+
+  &__value {
+    margin-block-start: px(4);
+    padding-inline-start: px(28);
+  }
+
+  &__form-card {
+    display: flex;
+    flex-direction: column;
+    gap: px(16);
+    padding: px(28);
+    border: 1px solid var(--neutral-200);
+    border-radius: px(16);
+    background-color: var(--neutral-25);
+  }
+
+  &__hint {
+    color: var(--neutral-600);
+    font-size: var(--fs-sm);
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: px(20);
+  }
+
+  &__message {
+    min-block-size: px(140);
+    resize: block;
+  }
+}

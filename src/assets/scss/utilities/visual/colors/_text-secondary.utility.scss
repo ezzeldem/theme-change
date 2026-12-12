@@ -1,0 +1,12 @@
+@charset "UTF-8";
+
+// @dependencies: settings/_colors.settings.scss
+
+@use '../../../settings/colors.settings' as Color;
+
+// u-text-secondary-<step>: generated from $secondary-colors, never written by hand.
+@each $name, $color in Color.$secondary-colors {
+  .u-text-#{$name} {
+    color: $color;
+  }
+}

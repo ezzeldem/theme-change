@@ -1,0 +1,61 @@
+@charset "UTF-8";
+
+// @dependencies: tools/functions/_px-to-rem.function.scss
+// @dependencies: tools/mixins/_media-query.mixin.scss
+// @dependencies: tools/mixins/_hover.mixin.scss
+
+@use "tools" as *;
+
+.l-footer {
+  padding-block: px(40) px(24);
+  background-color: var(--neutral-900);
+  color: var(--neutral-200);
+
+  &__inner {
+    display: grid;
+    gap: px(24);
+
+    @include mq(min, w, md) {
+      grid-template-columns: 1fr 2fr;
+    }
+  }
+
+  &__brand {
+    color: var(--neutral-25);
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-700);
+  }
+
+  &__text {
+    margin-block-start: px(8);
+    max-inline-size: 40ch;
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: px(8) px(20);
+  }
+
+  &__link {
+    display: inline-block;
+    padding-block: px(4);
+    color: var(--neutral-200);
+
+    @include hover {
+      color: var(--neutral-25);
+      text-decoration: underline;
+    }
+  }
+
+  &__copy {
+    padding-block-start: px(16);
+    border-block-start: 1px solid var(--neutral-700);
+    color: var(--neutral-300);
+    font-size: var(--fs-sm);
+
+    @include mq(min, w, md) {
+      grid-column: 1 / -1;
+    }
+  }
+}

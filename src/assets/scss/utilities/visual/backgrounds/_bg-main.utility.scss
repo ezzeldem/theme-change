@@ -1,0 +1,12 @@
+@charset "UTF-8";
+
+// @dependencies: settings/_colors.settings.scss
+
+@use '../../../settings/colors.settings' as Color;
+
+// u-bg-main-<step>: generated from $main-colors, never written by hand.
+@each $name, $color in Color.$main-colors {
+  .u-bg-#{$name} {
+    background-color: $color;
+  }
+}

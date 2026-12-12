@@ -1,0 +1,130 @@
+@charset "UTF-8";
+
+// @dependencies: tools/functions/_px-to-rem.function.scss
+// @dependencies: tools/mixins/_media-query.mixin.scss
+// @dependencies: tools/mixins/_hover.mixin.scss
+
+@use "tools" as *;
+
+.l-header {
+  border-block-end: 1px solid var(--neutral-200);
+  background-color: var(--neutral-25);
+
+  &__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: px(16);
+    padding-block: px(12);
+  }
+
+  &__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: px(8);
+    color: var(--main-800);
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-700);
+
+    @include hover {
+      color: var(--main-900);
+      text-decoration: none;
+    }
+  }
+
+  &__logo {
+    inline-size: px(32);
+    block-size: px(32);
+  }
+
+  &__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: px(44);
+    min-block-size: px(44);
+    border: 1px solid var(--neutral-500);
+    border-radius: px(8);
+    background-color: transparent;
+    color: var(--neutral-900);
+    font-size: px(24);
+
+    @include mq(min, w, lg) {
+      display: none;
+    }
+  }
+
+  &__nav {
+    display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+    gap: px(16);
+    padding-block-end: px(16);
+
+    &.js-open {
+      display: flex;
+    }
+
+    @include mq(min, w, lg) {
+      display: flex;
+      flex-basis: auto;
+      flex-direction: row;
+      align-items: center;
+      gap: px(24);
+      padding-block-end: 0;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: px(4);
+
+    @include mq(min, w, lg) {
+      flex-direction: row;
+    }
+  }
+
+  &__link {
+    display: block;
+    padding-block: px(8);
+    padding-inline: px(12);
+    border-radius: px(8);
+    color: var(--neutral-700);
+    font-weight: var(--fw-600);
+
+    @include hover {
+      background-color: var(--main-50);
+      color: var(--main-800);
+      text-decoration: none;
+    }
+
+    &.js-active {
+      background-color: var(--main-100);
+      color: var(--main-900);
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: px(12);
+  }
+
+  &__lang {
+    min-block-size: px(40);
+    padding-inline: px(12);
+    border: 1px solid var(--neutral-500);
+    border-radius: px(6);
+    background-color: transparent;
+    color: var(--neutral-900);
+    font-weight: var(--fw-600);
+
+    @include hover {
+      border-color: var(--main-700);
+      color: var(--main-800);
+    }
+  }
+}

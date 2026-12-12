@@ -1,0 +1,4 @@
+@charset "UTF-8";
+
+/* custom.theme.css: theme-specific overrides — ID selectors only (no class, no element, not even body), no custom properties, no !important.
+   Its <link> is the LAST tag of <head> in src/index.html. */

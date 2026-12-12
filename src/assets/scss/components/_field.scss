@@ -1,0 +1,58 @@
+@charset "UTF-8";
+
+// @dependencies: tools/functions/_px-to-rem.function.scss
+
+@use "../tools" as *;
+
+/// c-field — a labelled form control with its error message.
+/// Elements: __label, __required, __control, __error, __check, __checkbox.
+/// State: js-invalid on __control (set by code when validation fails).
+.c-field {
+  display: flex;
+  flex-direction: column;
+  gap: px(6);
+
+  &__label {
+    color: var(--neutral-800);
+    font-weight: var(--fw-600);
+  }
+
+  &__required {
+    color: var(--danger-700);
+  }
+
+  &__control {
+    inline-size: 100%;
+    min-block-size: px(44);
+    padding-block: px(10);
+    padding-inline: px(12);
+    border: 1px solid var(--neutral-500);
+    border-radius: px(8);
+    background-color: var(--neutral-25);
+    color: var(--neutral-900);
+
+    &.js-invalid {
+      border-color: var(--danger-700);
+    }
+  }
+
+  &__error {
+    display: flex;
+    align-items: center;
+    gap: px(6);
+    color: var(--danger-700);
+    font-size: var(--fs-sm);
+  }
+
+  &__check {
+    display: flex;
+    align-items: center;
+    gap: px(8);
+  }
+
+  &__checkbox {
+    inline-size: px(20);
+    block-size: px(20);
+    accent-color: var(--main-color);
+  }
+}

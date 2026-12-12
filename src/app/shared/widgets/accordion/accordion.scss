@@ -1,0 +1,69 @@
+@charset "UTF-8";
+
+// @dependencies: tools/functions/_px-to-rem.function.scss
+// @dependencies: tools/mixins/_hover.mixin.scss
+
+@use "tools" as *;
+
+.m-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: px(12);
+
+  &__item {
+    border: 1px solid var(--neutral-200);
+    border-radius: px(12);
+    background-color: var(--neutral-25);
+
+    &.js-open {
+      border-color: var(--main-300);
+    }
+  }
+
+  &__heading {
+    font-size: var(--fs-md);
+  }
+
+  &__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: px(16);
+    inline-size: 100%;
+    min-block-size: px(56);
+    padding-block: px(12);
+    padding-inline: px(20);
+    border: 0;
+    border-radius: px(12);
+    background-color: transparent;
+    color: var(--neutral-900);
+    font-weight: var(--fw-600);
+    text-align: start;
+
+    @include hover {
+      background-color: var(--main-50);
+    }
+
+    &[aria-expanded="true"] {
+      color: var(--main-800);
+    }
+  }
+
+  &__chevron {
+    font-size: px(20);
+    transition: rotate 0.2s ease-in-out;
+
+    &.js-open {
+      rotate: 180deg;
+    }
+  }
+
+  &__panel {
+    padding-block: 0 px(16);
+    padding-inline: px(20);
+  }
+
+  &__text {
+    color: var(--neutral-700);
+  }
+}

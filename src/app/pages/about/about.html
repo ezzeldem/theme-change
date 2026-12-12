@@ -1,0 +1,40 @@
+<app-page-hero titleKey="ABOUT.TITLE" leadKey="ABOUT.LEAD" />
+
+<div class="c-section">
+  <div class="c-grid u-container">
+    <app-card icon="target" titleKey="ABOUT.MISSION_TITLE" textKey="ABOUT.MISSION_TEXT" [headingLevel]="2" />
+    <app-card icon="eye" titleKey="ABOUT.VISION_TITLE" textKey="ABOUT.VISION_TEXT" [headingLevel]="2" />
+  </div>
+</div>
+
+<section class="c-section c-section-muted" aria-labelledby="about-values-title">
+  <div class="u-container">
+    <div class="c-section__head">
+      <h2 id="about-values-title" class="c-section__title">{{ 'ABOUT.VALUES_TITLE' | t }}</h2>
+    </div>
+    <ul class="p-about__values" role="list">
+      @for (key of valueKeys; track key) {
+        <li class="p-about__value">
+          <app-icon name="check" class="p-about__value-icon" />
+          <span>{{ key | t }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="c-section" aria-labelledby="about-history-title">
+  <div class="u-container">
+    <div class="c-section__head">
+      <h2 id="about-history-title" class="c-section__title">{{ 'ABOUT.HISTORY_TITLE' | t }}</h2>
+    </div>
+    <ol class="p-about__timeline" role="list">
+      @for (milestone of milestones; track milestone.year) {
+        <li class="p-about__milestone">
+          <span class="p-about__year">{{ milestone.year }}</span>
+          <p class="p-about__milestone-text">{{ milestone.textKey | t }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

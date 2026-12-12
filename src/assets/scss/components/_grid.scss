@@ -1,0 +1,12 @@
+@charset "UTF-8";
+
+// @dependencies: tools/functions/_px-to-rem.function.scss
+
+@use "../tools" as *;
+
+/// c-grid — responsive card grid: as many columns of at least 16rem as fit, one column on a phone.
+.c-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, px(256)), 1fr));
+  gap: px(24);
+}

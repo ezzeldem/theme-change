@@ -1,0 +1,91 @@
+@charset "UTF-8";
+
+// @dependencies: tools/functions/_px-to-rem.function.scss
+// @dependencies: tools/mixins/_hover.mixin.scss
+// @dependencies: tools/mixins/_media-query.mixin.scss
+
+@use "../tools" as *;
+
+/// c-button — the one shared button. Variants: c-button-secondary, c-button-outline, c-button-text.
+/// States: :disabled / is-disabled. Icon: <img class="c-button__icon u-filter-main-color">.
+.c-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: px(4);
+  block-size: px(40);
+  padding-block: px(6);
+  padding-inline: px(14);
+  border: px(1) solid transparent;
+  border-radius: px(6);
+  background-color: var(--main-color);
+  color: var(--neutral-25);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+
+  // narrow viewport first (AXIS components.md, STYLE-61), then the wide values
+  @include mq(min, w, md) {
+    padding-block: px(8);
+    padding-inline: px(12);
+    gap: px(8);
+    font-size: var(--fs-md);
+  }
+
+  &:not(:disabled, .is-disabled) {
+    @include hover(0.2) {
+      border-color: var(--main-700);
+      background-color: var(--main-700);
+      color: var(--neutral-25);
+      text-decoration: none;
+    }
+  }
+
+  &:disabled,
+  &.is-disabled {
+    background-color: var(--neutral-500);
+    cursor: not-allowed;
+  }
+
+  &__icon {
+    max-block-size: px(14);
+    max-inline-size: 100%;
+  }
+
+  &-secondary {
+    background-color: var(--main-800);
+
+    &:not(:disabled, .is-disabled) {
+      @include hover(0.2) {
+        border-color: var(--main-900);
+        background-color: var(--main-900);
+      }
+    }
+  }
+
+  &-outline {
+    border-color: var(--main-color);
+    background-color: var(--neutral-25);
+    color: var(--main-color);
+
+    &:disabled,
+    &.is-disabled {
+      border-color: var(--neutral-500);
+      background-color: var(--neutral-25);
+      color: var(--neutral-500);
+    }
+  }
+
+  &-text {
+    background-color: transparent;
+    color: var(--main-color);
+
+    &:not(:disabled, .is-disabled) {
+      @include hover(0.2) {
+        border-color: transparent;
+        background-color: transparent;
+        color: var(--main-700);
+        text-decoration: underline;
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+@charset "UTF-8";
+
+// @dependencies: tools/functions/_px-to-rem.function.scss
+
+@use "../../tools" as *;
+
+// u-container: the documented layout exception to the one-property rule (R-24) — the centred content column.
+.u-container {
+  inline-size: min(100% - px(32), px(1200));
+  margin-inline: auto;
+}

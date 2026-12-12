@@ -1,0 +1,59 @@
+@charset "UTF-8";
+
+// @dependencies: tools/functions/_px-to-rem.function.scss
+// @dependencies: tools/mixins/_hover.mixin.scss
+
+@use "../tools" as *;
+
+// Elements (AXIS): bare HTML elements only (no class, no ID). Base typography reads the font tokens of
+// theme/fonts/fonts.theme.css. The base body background is declared here; a per-theme one only in custom.theme.css (on an id, never on body).
+
+body {
+  background-color: var(--neutral-25);
+  color: var(--neutral-900);
+  font-family: var(--ff);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-400);
+  line-height: var(--lh-md);
+}
+
+h1,
+h2,
+h3 {
+  color: var(--neutral-900);
+  font-weight: var(--fw-700);
+  line-height: var(--lh-sm);
+}
+
+h1 {
+  font-size: var(--fs-4xl);
+}
+
+h2 {
+  font-size: var(--fs-3xl);
+}
+
+h3 {
+  font-size: var(--fs-lg);
+}
+
+a {
+  color: var(--main-color);
+  text-decoration: none;
+
+  @include hover {
+    color: var(--main-700);
+    text-decoration: underline;
+  }
+}
+
+::selection {
+  background-color: var(--main-color);
+  color: var(--neutral-25);
+}
+
+// visible keyboard focus for every focusable element
+:focus-visible {
+  outline: px(2) solid var(--main-color);
+  outline-offset: px(2);
+}

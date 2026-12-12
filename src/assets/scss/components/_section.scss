@@ -1,0 +1,34 @@
+@charset "UTF-8";
+
+// @dependencies: tools/functions/_px-to-rem.function.scss
+// @dependencies: tools/mixins/_media-query.mixin.scss
+
+@use "../tools" as *;
+
+/// c-section — a content band of a page. Elements: __head, __title, __lead. Variant: c-section-muted.
+.c-section {
+  padding-block: px(48);
+
+  @include mq(min, w, sm) {
+    padding-block: px(72);
+  }
+
+  &__head {
+    margin-block-end: px(32);
+  }
+
+  &__title {
+    color: var(--neutral-900);
+    font-size: var(--fs-3xl);
+  }
+
+  &__lead {
+    max-inline-size: 60ch;
+    margin-block-start: px(8);
+    color: var(--neutral-600);
+  }
+
+  &-muted {
+    background-color: var(--neutral-50);
+  }
+}

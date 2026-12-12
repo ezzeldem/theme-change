@@ -1,0 +1,43 @@
+@charset "UTF-8";
+
+/* fonts.theme.css: only @font-face rules and :root blocks — the font families, their files and the type scale. Font files live
+   in src/assets/fonts/ (copied as they are). Add a project font like this (woff2 first, font-display: swap):
+
+   @font-face {
+     font-family: "Brand";
+     src: url("../../../fonts/brand/brand-regular.woff2") format("woff2");
+     font-weight: 400;
+     font-style: normal;
+     font-display: swap;
+   }
+*/
+:root {
+  --ff: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+:root {
+  --fw-100: 100;
+  --fw-200: 200;
+  --fw-300: 300;
+  --fw-400: 400;
+  --fw-500: 500;
+  --fw-600: 600;
+  --fw-700: 700;
+}
+
+:root {
+  --fs-xs: clamp(0.75rem, calc(1vw + 0.4rem), 0.875rem);
+  --fs-sm: clamp(0.875rem, calc(1.2vw + 0.25rem), 1rem);
+  --fs-base: clamp(0.9rem, calc(0.5vw + 0.4rem), 1.125rem);
+  --fs-md: clamp(1rem, calc(1vw + 0.55rem), 1.2rem);
+  --fs-lg: clamp(1.125rem, calc(1.6vw + 0.7rem), 1.25rem);
+  --fs-xl: clamp(1.25rem, calc(1.8vw + 0.8rem), 1.5rem);
+  --fs-2xl: clamp(1.5rem, calc(2vw + 0.9rem), 1.75rem);
+  --fs-3xl: clamp(1.75rem, calc(2.2vw + 1rem), 1.875rem);
+  --fs-4xl: clamp(1.875rem, calc(2.4vw + 1.1rem), 2rem);
+}
+
+:root {
+  --lh-sm: 1.25;
+  --lh-md: 1.5;
+}

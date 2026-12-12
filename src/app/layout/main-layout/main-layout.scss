@@ -1,0 +1,52 @@
+@charset "UTF-8";
+
+// @dependencies: tools/functions/_px-to-rem.function.scss
+
+@use "tools" as *;
+
+.l-app {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100dvh;
+
+  &__skip {
+    position: absolute;
+    inset-block-start: px(-160);
+    inset-inline-start: px(16);
+    z-index: 100;
+    padding-block: px(12);
+    padding-inline: px(16);
+    border-radius: px(8);
+    background-color: var(--main-800);
+    color: var(--neutral-25);
+
+    &:focus-visible {
+      inset-block-start: px(16);
+    }
+  }
+
+  &__header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 10;
+    display: block;
+  }
+
+  &__main {
+    flex: 1 0 auto;
+
+    // focus is moved here by code after navigation; the page title, not the box, is what matters
+    &:focus:not(:focus-visible) {
+      outline: none;
+    }
+
+    &:focus-visible {
+      outline: px(2) solid var(--main-color);
+      outline-offset: px(-2);
+    }
+  }
+
+  &__footer {
+    display: block;
+  }
+}

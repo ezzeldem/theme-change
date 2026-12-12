@@ -1,0 +1,34 @@
+@charset "UTF-8";
+
+// @dependencies: tools/functions/_px-to-rem.function.scss
+
+@use "tools" as *;
+
+.p-faq {
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    gap: px(40);
+    max-inline-size: px(800);
+  }
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: px(16);
+  }
+
+  &__group-title {
+    font-size: var(--fs-2xl);
+  }
+
+  &__more {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: px(12);
+    padding: px(28);
+    border-radius: px(16);
+    background-color: var(--main-50);
+  }
+}

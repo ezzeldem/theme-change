@@ -1,0 +1,29 @@
+@charset "UTF-8";
+
+// @dependencies: tools/functions/_px-to-rem.function.scss
+// @dependencies: tools/mixins/_media-query.mixin.scss
+
+@use "../tools" as *;
+
+/// c-page-hero — the title band at the top of an inner page (Angular: app-page-hero).
+.c-page-hero {
+  padding-block: px(40) px(32);
+  border-block-end: 1px solid var(--main-100);
+  background-color: var(--main-50);
+
+  @include mq(min, w, sm) {
+    padding-block: px(64) px(48);
+  }
+
+  &__title {
+    color: var(--neutral-900);
+    font-size: var(--fs-4xl);
+  }
+
+  &__lead {
+    max-inline-size: 60ch;
+    margin-block-start: px(12);
+    color: var(--neutral-700);
+    font-size: var(--fs-lg);
+  }
+}

@@ -1,0 +1,31 @@
+<app-page-hero titleKey="PROJECTS.TITLE" leadKey="PROJECTS.LEAD" />
+
+<div class="c-section">
+  <div class="u-container">
+    <div class="p-projects__filters" role="group" [attr.aria-label]="'PROJECTS.FILTER_LABEL' | t">
+      @for (filter of filters; track filter.id) {
+        <button
+          type="button"
+          class="p-projects__filter"
+          [class.js-active]="activeFilter() === filter.id"
+          [attr.aria-pressed]="activeFilter() === filter.id"
+          (click)="selectFilter(filter.id)"
+        >
+          {{ filter.labelKey | t }}
+        </button>
+      }
+    </div>
+
+    <p class="p-projects__count" role="status">
+      {{ 'PROJECTS.RESULTS' | t: { count: visibleProjects().length } }}
+    </p>
+
+    <div class="c-grid">
+      @for (project of visibleProjects(); track project.id) {
+        <app-card [titleKey]="project.titleKey" [textKey]="project.textKey" [headingLevel]="2">
+          <span cardTop class="c-badge">{{ categoryLabelKeys[project.category] | t }}</span>
+        </app-card>
+      }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+@charset "UTF-8";
+
+// @dependencies: tools/functions/_px-to-rem.function.scss
+
+@use "../../../tools" as *;
+
+// u-sr-only / u-not-sr-only: the documented accessibility exceptions to the one-property rule (R-24). Declared only here.
+.u-sr-only {
+  position: absolute;
+  overflow: hidden;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: px(-1);
+  padding: 0;
+  border: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.u-not-sr-only {
+  position: static;
+  overflow: visible;
+  inline-size: auto;
+  block-size: auto;
+  margin: 0;
+  padding: 0;
+  clip-path: none;
+  white-space: normal;
+}

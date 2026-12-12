@@ -1,0 +1,17 @@
+<app-page-hero titleKey="BLOG.TITLE" leadKey="BLOG.LEAD" />
+
+<div class="c-section">
+  <div class="p-blog__list c-grid u-container">
+    @for (post of posts; track post.id) {
+      <app-card [titleKey]="post.titleKey" [textKey]="post.excerptKey" [headingLevel]="2">
+        <span cardTop class="c-badge">{{ post.categoryKey | t }}</span>
+        <p class="c-card__meta">
+          <app-icon name="calendar" />
+          <time [attr.datetime]="post.date">{{ language.formatDate(post.date) }}</time>
+          <span aria-hidden="true">·</span>
+          <span>{{ 'BLOG.READ_TIME' | t: { minutes: post.minutes } }}</span>
+        </p>
+      </app-card>
+    }
+  </div>
+</div>

@@ -1,0 +1,20 @@
+<footer class="l-footer">
+  <div class="l-footer__inner u-container">
+    <div class="l-footer__about">
+      <p class="l-footer__brand">{{ 'COMMON.APP_NAME' | t }}</p>
+      <p class="l-footer__text">{{ 'FOOTER.ABOUT' | t }}</p>
+    </div>
+
+    <nav class="l-footer__nav" [attr.aria-label]="'FOOTER.NAV_LABEL' | t">
+      <ul class="l-footer__list" role="list">
+        @for (link of links; track link.path) {
+          <li class="l-footer__item">
+            <a class="l-footer__link" [routerLink]="link.path">{{ link.labelKey | t }}</a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <p class="l-footer__copy">{{ 'FOOTER.RIGHTS' | t: { year } }}</p>
+  </div>
+</footer>

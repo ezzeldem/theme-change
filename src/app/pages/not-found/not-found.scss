@@ -1,0 +1,26 @@
+@charset "UTF-8";
+
+// @dependencies: tools/functions/_px-to-rem.function.scss
+
+@use "tools" as *;
+
+.p-not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: px(16);
+  padding-block: px(80);
+  text-align: center;
+
+  &__code {
+    color: var(--main-200);
+    font-size: clamp(px(72), 15vw, px(160));
+    font-weight: var(--fw-700);
+    line-height: 1;
+  }
+
+  &__text {
+    max-inline-size: 45ch;
+    color: var(--neutral-600);
+  }
+}

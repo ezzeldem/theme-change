@@ -1,0 +1,41 @@
+@charset "UTF-8";
+
+// @dependencies: tools/functions/_px-to-rem.function.scss
+
+@use "tools" as *;
+
+.p-team {
+  &__member {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: px(8);
+    padding: px(28) px(20);
+    border: 1px solid var(--neutral-200);
+    border-radius: px(12);
+    background-color: var(--neutral-25);
+    text-align: center;
+  }
+
+  &__avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: px(80);
+    block-size: px(80);
+    margin-block-end: px(8);
+    border-radius: 50%;
+    background-color: var(--main-100);
+    color: var(--main-900);
+    font-size: var(--fs-3xl);
+    font-weight: var(--fw-700);
+  }
+
+  &__name {
+    font-size: var(--fs-lg);
+  }
+
+  &__role {
+    color: var(--neutral-600);
+  }
+}

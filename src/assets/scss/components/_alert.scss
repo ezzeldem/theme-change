@@ -1,0 +1,30 @@
+@charset "UTF-8";
+
+// @dependencies: tools/functions/_px-to-rem.function.scss
+
+@use "../tools" as *;
+
+/// c-alert — a status message. Variants: c-alert-success, c-alert-danger, c-alert-info.
+.c-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: px(8);
+  padding: px(12) px(16);
+  border-inline-start: px(4) solid currentColor;
+  border-radius: px(8);
+
+  &-success {
+    background-color: var(--success-50);
+    color: var(--success-800);
+  }
+
+  &-danger {
+    background-color: var(--danger-50);
+    color: var(--danger-800);
+  }
+
+  &-info {
+    background-color: var(--info-50);
+    color: var(--info-800);
+  }
+}

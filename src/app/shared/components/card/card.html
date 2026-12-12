@@ -1,0 +1,21 @@
+<article class="c-card">
+  @if (icon(); as iconName) {
+    <span class="c-card__icon">
+      <app-icon [name]="iconName" />
+    </span>
+  }
+
+  <ng-content select="[cardTop]" />
+
+  @if (headingLevel() === 2) {
+    <h2 class="c-card__title">{{ titleKey() | t }}</h2>
+  } @else {
+    <h3 class="c-card__title">{{ titleKey() | t }}</h3>
+  }
+
+  @if (textKey(); as text) {
+    <p class="c-card__text">{{ text | t }}</p>
+  }
+
+  <ng-content />
+</article>

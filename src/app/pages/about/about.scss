@@ -1,0 +1,52 @@
+@charset "UTF-8";
+
+// @dependencies: tools/functions/_px-to-rem.function.scss
+
+@use "tools" as *;
+
+.p-about {
+  &__values {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, px(260)), 1fr));
+    gap: px(16);
+  }
+
+  &__value {
+    display: flex;
+    align-items: flex-start;
+    gap: px(12);
+    padding: px(16);
+    border-radius: px(12);
+    background-color: var(--neutral-25);
+  }
+
+  &__value-icon {
+    margin-block-start: px(4);
+    color: var(--success-700);
+    font-size: px(20);
+  }
+
+  &__timeline {
+    display: flex;
+    flex-direction: column;
+    gap: px(20);
+    padding-inline-start: px(20);
+    border-inline-start: px(3) solid var(--main-200);
+  }
+
+  &__milestone {
+    display: flex;
+    flex-direction: column;
+    gap: px(4);
+  }
+
+  &__year {
+    color: var(--main-800);
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-700);
+  }
+
+  &__milestone-text {
+    color: var(--neutral-700);
+  }
+}

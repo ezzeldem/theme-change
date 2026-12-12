@@ -1,0 +1,13 @@
+<app-page-hero titleKey="TEAM.TITLE" leadKey="TEAM.LEAD" />
+
+<div class="c-section">
+  <ul class="c-grid u-container" role="list">
+    @for (member of members; track member.id) {
+      <li class="p-team__member">
+        <span class="p-team__avatar" aria-hidden="true">{{ initial(member.nameKey | t) }}</span>
+        <h2 class="p-team__name">{{ member.nameKey | t }}</h2>
+        <p class="p-team__role">{{ member.roleKey | t }}</p>
+      </li>
+    }
+  </ul>
+</div>

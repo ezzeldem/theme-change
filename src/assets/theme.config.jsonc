@@ -1,0 +1,10 @@
+// The website's theme. Change it after the build, then refresh the page (an open page also picks it up
+// on its next page change). To switch: comment out the active line and uncomment another (Ctrl+/ in VS Code).
+// A theme is a folder in assets/themes/: add a new theme's folder there, then its line here.
+// "theme": "" uses the files in assets/scss/theme/ and assets/project-images/ (the copy method).
+{
+  "theme": "original-theme"
+  // "theme": "ocean-theme"
+  // "theme": "forest-theme"
+  // "theme": "royal-theme"
+}

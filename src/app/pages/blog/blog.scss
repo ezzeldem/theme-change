@@ -1,0 +1,15 @@
+@charset "UTF-8";
+
+// @dependencies: tools/functions/_px-to-rem.function.scss
+// @dependencies: tools/mixins/_media-query.mixin.scss
+
+@use "tools" as *;
+
+.p-blog {
+  // two wide columns on a large screen: the post titles are long
+  &__list {
+    @include mq(min, w, md) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+}

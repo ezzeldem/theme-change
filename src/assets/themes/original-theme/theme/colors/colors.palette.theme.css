@@ -1,0 +1,115 @@
+@charset "UTF-8";
+
+/* colors.palette.theme.css: the single source of colour values, the same in every theme. Main and Secondary resolve from the seeds in
+   colors.base.theme.css; the other families are fixed. Same blocks, same names, same order in every theme. */
+
+/* * Main Colors */
+:root {
+  --main-50: hsla(var(--hue), var(--saturation), calc(var(--lightness) + 39%), 1);
+  --main-100: hsla(var(--hue), var(--saturation), calc(var(--lightness) + 34%), 1);
+  --main-200: hsla(var(--hue), var(--saturation), calc(var(--lightness) + 26%), 1);
+  --main-300: hsla(var(--hue), var(--saturation), calc(var(--lightness) + 18%), 1);
+  --main-400: hsla(var(--hue), var(--saturation), calc(var(--lightness) + 10%), 1);
+  --main-500: hsla(var(--hue), var(--saturation), var(--lightness), 1);
+  --main-600: hsla(var(--hue), var(--saturation), calc(var(--lightness) - 8%), 1);
+  --main-700: hsla(var(--hue), var(--saturation), calc(var(--lightness) - 16%), 1);
+  --main-800: hsla(var(--hue), var(--saturation), calc(var(--lightness) - 23%), 1);
+  --main-900: hsla(var(--hue), var(--saturation), calc(var(--lightness) - 31%), 1);
+  --main-color: hsla(var(--hue), var(--saturation), var(--lightness), 1); /* As --main-500 */
+}
+
+/* * Secondary Colors */
+:root {
+  --secondary-50: hsla(var(--hue-2), var(--saturation-2), calc(var(--lightness-2) + 42%), 1);
+  --secondary-100: hsla(var(--hue-2), var(--saturation-2), calc(var(--lightness-2) + 37%), 1);
+  --secondary-200: hsla(var(--hue-2), var(--saturation-2), calc(var(--lightness-2) + 28%), 1);
+  --secondary-300: hsla(var(--hue-2), var(--saturation-2), calc(var(--lightness-2) + 20%), 1);
+  --secondary-400: hsla(var(--hue-2), var(--saturation-2), calc(var(--lightness-2) + 10%), 1);
+  --secondary-500: hsla(var(--hue-2), var(--saturation-2), var(--lightness-2), 1);
+  --secondary-600: hsla(var(--hue-2), var(--saturation-2), calc(var(--lightness-2) - 7%), 1);
+  --secondary-700: hsla(var(--hue-2), var(--saturation-2), calc(var(--lightness-2) - 14%), 1);
+  --secondary-800: hsla(var(--hue-2), var(--saturation-2), calc(var(--lightness-2) - 22%), 1);
+  --secondary-900: hsla(var(--hue-2), var(--saturation-2), calc(var(--lightness-2) - 29%), 1);
+  --secondary-color: hsla(var(--hue-2), var(--saturation-2), var(--lightness-2), 1); /* As --secondary-500 */
+}
+
+/* * Neutral Colors */
+:root {
+  --neutral-25: hsla(0, 0%, 100%, 1);
+  --neutral-50: hsla(210, 20%, 98%, 1);
+  --neutral-100: hsla(220, 14%, 96%, 1);
+  --neutral-200: hsla(220, 13%, 91%, 1);
+  --neutral-300: hsla(213, 11%, 84%, 1);
+  --neutral-400: hsla(215, 9%, 65%, 1);
+  --neutral-500: hsla(218, 8%, 46%, 1);
+  --neutral-600: hsla(210, 11%, 34%, 1);
+  --neutral-700: hsla(215, 18%, 27%, 1);
+  --neutral-800: hsla(212, 28%, 17%, 1);
+  --neutral-900: hsla(218, 39%, 11%, 1);
+}
+
+/* * Success Colors */
+:root {
+  --success-50: hsla(145, 81%, 96%, 1);
+  --success-100: hsla(140, 75%, 92%, 1);
+  --success-200: hsla(144, 68%, 80%, 1);
+  --success-300: hsla(148, 63%, 67%, 1);
+  --success-400: hsla(150, 57%, 54%, 1);
+  --success-500: hsla(152, 77%, 39%, 1);
+  --success-600: hsla(153, 91%, 30%, 1);
+  --success-700: hsla(155, 90%, 24%, 1);
+  --success-800: hsla(155, 84%, 20%, 1);
+  --success-900: hsla(156, 83%, 16%, 1);
+}
+
+/* * Danger Colors */
+:root {
+  --danger-50: hsla(5, 86%, 97%, 1);
+  --danger-100: hsla(4, 93%, 94%, 1);
+  --danger-200: hsla(3, 96%, 89%, 1);
+  --danger-300: hsla(4, 96%, 80%, 1);
+  --danger-400: hsla(4, 92%, 69%, 1);
+  --danger-500: hsla(4, 86%, 58%, 1);
+  --danger-600: hsla(4, 74%, 49%, 1);
+  --danger-700: hsla(4, 76%, 40%, 1);
+  --danger-800: hsla(4, 72%, 33%, 1);
+  --danger-900: hsla(8, 65%, 29%, 1);
+}
+
+/* * Warning Colors */
+:root {
+  --warning-50: hsla(45, 100%, 96%, 1);
+  --warning-100: hsla(45, 96%, 89%, 1);
+  --warning-200: hsla(44, 98%, 77%, 1);
+  --warning-300: hsla(42, 99%, 65%, 1);
+  --warning-400: hsla(39, 98%, 56%, 1);
+  --warning-500: hsla(34, 94%, 50%, 1);
+  --warning-600: hsla(28, 97%, 44%, 1);
+  --warning-700: hsla(22, 92%, 37%, 1);
+  --warning-800: hsla(19, 84%, 31%, 1);
+  --warning-900: hsla(18, 79%, 27%, 1);
+}
+
+/* * Info Colors */
+:root {
+  --info-50: hsla(206, 100%, 97%, 1);
+  --info-100: hsla(209, 100%, 91%, 1);
+  --info-200: hsla(206, 100%, 85%, 1);
+  --info-300: hsla(206, 100%, 76%, 1);
+  --info-400: hsla(206, 98%, 66%, 1);
+  --info-500: hsla(211, 95%, 58%, 1);
+  --info-600: hsla(215, 87%, 51%, 1);
+  --info-700: hsla(218, 80%, 46%, 1);
+  --info-800: hsla(220, 75%, 38%, 1);
+  --info-900: hsla(218, 69%, 31%, 1);
+}
+
+/* * Global */
+:root {
+  --overlay: hsla(0, 0%, 0%, 0.7);
+  --overlay-50: hsla(0, 0%, 0%, 0.5);
+}
+
+:root {
+  --linear-gradient: linear-gradient(85deg, hsla(var(--hue-2), var(--saturation-2), calc(var(--lightness-2) - 13%), 1) 7.14%, hsla(var(--hue-2), var(--saturation-2), var(--lightness-2), 1) 98.14%);
+}

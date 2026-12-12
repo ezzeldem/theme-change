@@ -1,0 +1,13 @@
+<div class="l-app">
+  <a class="l-app__skip" href="#main-content" (click)="skipToContent($event)">
+    {{ 'COMMON.SKIP_TO_CONTENT' | t }}
+  </a>
+
+  <app-header class="l-app__header" />
+
+  <main id="main-content" class="l-app__main" tabindex="-1" #mainRegion>
+    <router-outlet />
+  </main>
+
+  <app-footer class="l-app__footer" />
+</div>

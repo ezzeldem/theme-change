@@ -1,0 +1,18 @@
+@charset "UTF-8";
+
+// @dependencies: tools/functions/_px-to-rem.function.scss
+
+@use "../tools" as *;
+
+/// c-badge — a small category label.
+.c-badge {
+  display: inline-flex;
+  align-self: flex-start;
+  padding-block: px(2);
+  padding-inline: px(10);
+  border-radius: px(999);
+  background-color: var(--secondary-50);
+  color: var(--secondary-900);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-600);
+}

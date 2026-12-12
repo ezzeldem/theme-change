@@ -1,0 +1,40 @@
+@charset "UTF-8";
+
+// @dependencies: tools/functions/_px-to-rem.function.scss
+// @dependencies: tools/mixins/_hover.mixin.scss
+
+@use "tools" as *;
+
+.p-projects {
+  &__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: px(8);
+  }
+
+  &__filter {
+    min-block-size: px(40);
+    padding-inline: px(18);
+    border: 1px solid var(--neutral-500);
+    border-radius: px(999);
+    background-color: var(--neutral-25);
+    color: var(--neutral-800);
+    font-weight: var(--fw-600);
+
+    @include hover(0.2) {
+      border-color: var(--main-700);
+      color: var(--main-800);
+    }
+
+    &.js-active {
+      border-color: var(--main-700);
+      background-color: var(--main-700);
+      color: var(--neutral-25);
+    }
+  }
+
+  &__count {
+    margin-block: px(16) px(24);
+    color: var(--neutral-600);
+  }
+}

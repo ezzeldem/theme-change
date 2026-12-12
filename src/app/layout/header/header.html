@@ -1,0 +1,50 @@
+<header class="l-header">
+  <div class="l-header__inner u-container">
+    <a class="l-header__brand" routerLink="/" [attr.aria-label]="'COMMON.HOME_LINK' | t">
+      <img class="l-header__logo" [src]="theme.imageUrl('logos/logo.svg')" width="32" height="32" alt="" />
+      <span>{{ 'COMMON.APP_NAME' | t }}</span>
+    </a>
+
+    <button
+      #menuToggle
+      type="button"
+      class="l-header__toggle"
+      aria-controls="main-nav"
+      [attr.aria-expanded]="menuOpen()"
+      (click)="toggleMenu()"
+    >
+      <app-icon [name]="menuOpen() ? 'close' : 'menu'" />
+      <span class="u-sr-only">{{ (menuOpen() ? 'COMMON.MENU_CLOSE' : 'COMMON.MENU_OPEN') | t }}</span>
+    </button>
+
+    <nav id="main-nav" class="l-header__nav" [class.js-open]="menuOpen()" [attr.aria-label]="'COMMON.MAIN_NAV' | t">
+      <ul class="l-header__list" role="list">
+        @for (link of links; track link.path) {
+          <li class="l-header__item">
+            <a
+              class="l-header__link"
+              [routerLink]="link.path"
+              routerLinkActive="js-active"
+              [routerLinkActiveOptions]="{ exact: link.exact }"
+              ariaCurrentWhenActive="page"
+            >
+              {{ link.labelKey | t }}
+            </a>
+          </li>
+        }
+      </ul>
+
+      <div class="l-header__actions">
+        <a class="c-button c-button-outline" routerLink="/login">{{ 'NAV.LOGIN' | t }}</a>
+        <button
+          type="button"
+          class="l-header__lang"
+          [attr.lang]="language.otherLanguage()"
+          (click)="language.toggle()"
+        >
+          {{ languageNames[language.otherLanguage()] }}
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>

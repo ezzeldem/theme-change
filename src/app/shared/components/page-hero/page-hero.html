@@ -1,0 +1,8 @@
+<section class="c-page-hero" aria-labelledby="page-title">
+  <div class="u-container">
+    <h1 id="page-title" class="c-page-hero__title">{{ titleKey() | t }}</h1>
+    @if (leadKey(); as lead) {
+      <p class="c-page-hero__lead">{{ lead | t }}</p>
+    }
+  </div>
+</section>

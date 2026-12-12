@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>FrontRulesApp</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="assets/project-images/logos/favicon.ico">
+  <!-- read by ThemeService as early as possible: it names the theme folder to load -->
+  <link rel="preload" href="assets/theme.config.jsonc" as="fetch" crossorigin="anonymous">
+  <!-- theme files: "disabled" = not downloaded yet. ThemeService points them at the chosen theme
+       (assets/theme.config.jsonc) or keeps this active folder, then enables them before the first page is drawn. -->
+  <link rel="stylesheet" href="assets/scss/theme/colors/colors.base.theme.css" disabled>
+  <link rel="stylesheet" href="assets/scss/theme/colors/colors.palette.theme.css" disabled>
+  <link rel="stylesheet" href="assets/scss/theme/fonts/fonts.theme.css" disabled>
+  <link rel="stylesheet" href="assets/scss/theme/custom.theme.css" disabled>
+</head>
+<body>
+  <app-root></app-root>
+</body>
+</html>

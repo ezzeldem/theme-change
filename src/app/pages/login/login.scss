@@ -1,0 +1,85 @@
+@charset "UTF-8";
+
+// @dependencies: tools/functions/_px-to-rem.function.scss
+// @dependencies: tools/mixins/_hover.mixin.scss
+
+@use "tools" as *;
+
+.p-login {
+  display: flex;
+  justify-content: center;
+  padding-block: px(48);
+  padding-inline: px(16);
+  background-color: var(--main-50);
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    gap: px(16);
+    inline-size: 100%;
+    max-inline-size: px(440);
+    padding: px(32) px(28);
+    border: 1px solid var(--neutral-200);
+    border-radius: px(16);
+    background-color: var(--neutral-25);
+  }
+
+  &__logo {
+    align-self: center;
+    color: var(--main-color);
+    font-size: px(48);
+  }
+
+  &__title {
+    font-size: var(--fs-3xl);
+    text-align: center;
+  }
+
+  &__lead {
+    color: var(--neutral-600);
+    text-align: center;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: px(20);
+  }
+
+  &__password {
+    position: relative;
+  }
+
+  &__password-input {
+    padding-inline-end: px(52);
+  }
+
+  &__reveal {
+    position: absolute;
+    inset-block: px(4);
+    inset-inline-end: px(4);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: px(44);
+    border: 0;
+    border-radius: px(6);
+    background-color: transparent;
+    color: var(--neutral-700);
+    font-size: px(20);
+
+    @include hover {
+      background-color: var(--main-50);
+      color: var(--main-800);
+    }
+
+    &[aria-pressed="true"] {
+      color: var(--main-800);
+    }
+  }
+
+  &__footer {
+    color: var(--neutral-600);
+    text-align: center;
+  }
+}

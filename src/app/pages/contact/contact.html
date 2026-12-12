@@ -1,0 +1,146 @@
+<app-page-hero titleKey="CONTACT.TITLE" leadKey="CONTACT.LEAD" />
+
+<div class="c-section">
+  <div class="p-contact__inner u-container">
+    <section class="p-contact__info" aria-labelledby="contact-info-title">
+      <h2 id="contact-info-title" class="p-contact__title">{{ 'CONTACT.INFO_TITLE' | t }}</h2>
+      <dl class="p-contact__list">
+        <div class="p-contact__row">
+          <dt class="p-contact__label">
+            <app-icon name="location" class="p-contact__icon" />
+            {{ 'CONTACT.ADDRESS_LABEL' | t }}
+          </dt>
+          <dd class="p-contact__value">{{ 'CONTACT.ADDRESS' | t }}</dd>
+        </div>
+        <div class="p-contact__row">
+          <dt class="p-contact__label">
+            <app-icon name="phone" class="p-contact__icon" />
+            {{ 'CONTACT.PHONE_LABEL' | t }}
+          </dt>
+          <dd class="p-contact__value">
+            <a href="tel:+201000000000" dir="ltr">+20 100 000 0000</a>
+          </dd>
+        </div>
+        <div class="p-contact__row">
+          <dt class="p-contact__label">
+            <app-icon name="mail" class="p-contact__icon" />
+            {{ 'CONTACT.EMAIL_LABEL' | t }}
+          </dt>
+          <dd class="p-contact__value">
+            <a href="mailto:hello@namaa.example" dir="ltr">hello&#64;namaa.example</a>
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="p-contact__form-card" aria-labelledby="contact-form-title">
+      <h2 id="contact-form-title" class="p-contact__title">{{ 'CONTACT.FORM_TITLE' | t }}</h2>
+      <p class="p-contact__hint">{{ 'COMMON.REQUIRED_HINT' | t }}</p>
+
+      <div role="alert">
+        @if (showErrorSummary()) {
+          <p class="c-alert c-alert-danger">
+            <app-icon name="alert" />
+            {{ 'VALIDATION.FORM_ERRORS' | t }}
+          </p>
+        }
+      </div>
+
+      <div role="status">
+        @if (sentBy(); as name) {
+          <p class="c-alert c-alert-success">
+            <app-icon name="check" />
+            {{ 'CONTACT.SUCCESS' | t: { name } }}
+          </p>
+        }
+      </div>
+
+      <form class="p-contact__form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="c-field">
+          <label class="c-field__label" for="contact-name">
+            {{ 'CONTACT.NAME' | t }} <span class="c-field__required" aria-hidden="true">*</span>
+          </label>
+          <input
+            id="contact-name"
+            class="c-field__control"
+            type="text"
+            formControlName="name"
+            autocomplete="name"
+            required
+            [class.js-invalid]="isInvalid('name')"
+            [attr.aria-invalid]="isInvalid('name')"
+            [attr.aria-describedby]="isInvalid('name') ? 'contact-name-error' : null"
+          />
+          @if (errorFor('name'); as error) {
+            <p id="contact-name-error" class="c-field__error"><app-icon name="alert" /> {{ error }}</p>
+          }
+        </div>
+
+        <div class="c-field">
+          <label class="c-field__label" for="contact-email">
+            {{ 'CONTACT.EMAIL' | t }} <span class="c-field__required" aria-hidden="true">*</span>
+          </label>
+          <input
+            id="contact-email"
+            class="c-field__control"
+            type="email"
+            dir="ltr"
+            formControlName="email"
+            autocomplete="email"
+            required
+            [class.js-invalid]="isInvalid('email')"
+            [attr.aria-invalid]="isInvalid('email')"
+            [attr.aria-describedby]="isInvalid('email') ? 'contact-email-error' : null"
+          />
+          @if (errorFor('email'); as error) {
+            <p id="contact-email-error" class="c-field__error"><app-icon name="alert" /> {{ error }}</p>
+          }
+        </div>
+
+        <div class="c-field">
+          <label class="c-field__label" for="contact-subject">
+            {{ 'CONTACT.SUBJECT' | t }} <span class="c-field__required" aria-hidden="true">*</span>
+          </label>
+          <select
+            id="contact-subject"
+            class="c-field__control"
+            formControlName="subject"
+            required
+            [class.js-invalid]="isInvalid('subject')"
+            [attr.aria-invalid]="isInvalid('subject')"
+            [attr.aria-describedby]="isInvalid('subject') ? 'contact-subject-error' : null"
+          >
+            <option value="" disabled>{{ 'CONTACT.SUBJECT_PLACEHOLDER' | t }}</option>
+            @for (subject of subjects; track subject.value) {
+              <option [value]="subject.value">{{ subject.labelKey | t }}</option>
+            }
+          </select>
+          @if (errorFor('subject'); as error) {
+            <p id="contact-subject-error" class="c-field__error"><app-icon name="alert" /> {{ error }}</p>
+          }
+        </div>
+
+        <div class="c-field">
+          <label class="c-field__label" for="contact-message">
+            {{ 'CONTACT.MESSAGE' | t }} <span class="c-field__required" aria-hidden="true">*</span>
+          </label>
+          <textarea
+            id="contact-message"
+            class="c-field__control p-contact__message"
+            rows="5"
+            formControlName="message"
+            required
+            [class.js-invalid]="isInvalid('message')"
+            [attr.aria-invalid]="isInvalid('message')"
+            [attr.aria-describedby]="isInvalid('message') ? 'contact-message-error' : null"
+          ></textarea>
+          @if (errorFor('message'); as error) {
+            <p id="contact-message-error" class="c-field__error"><app-icon name="alert" /> {{ error }}</p>
+          }
+        </div>
+
+        <button type="submit" class="c-button">{{ 'CONTACT.SUBMIT' | t }}</button>
+      </form>
+    </section>
+  </div>
+</div>

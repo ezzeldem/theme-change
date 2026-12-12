@@ -1,0 +1,85 @@
+<div class="p-login">
+  <section class="p-login__card" aria-labelledby="login-title">
+    <app-icon name="logo" class="p-login__logo" />
+    <h1 id="login-title" class="p-login__title">{{ 'LOGIN.TITLE' | t }}</h1>
+    <p class="p-login__lead">{{ 'LOGIN.LEAD' | t }}</p>
+
+    <p class="c-alert c-alert-info">
+      <app-icon name="alert" />
+      {{ 'LOGIN.DEMO_NOTE' | t }}
+    </p>
+
+    <div role="status">
+      @if (succeeded()) {
+        <p class="c-alert c-alert-success">
+          <app-icon name="check" />
+          {{ 'LOGIN.SUCCESS' | t }}
+        </p>
+      }
+    </div>
+
+    <form class="p-login__form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="c-field">
+        <label class="c-field__label" for="login-email">{{ 'LOGIN.EMAIL' | t }}</label>
+        <input
+          id="login-email"
+          class="c-field__control"
+          type="email"
+          dir="ltr"
+          formControlName="email"
+          autocomplete="username"
+          required
+          [class.js-invalid]="isInvalid('email')"
+          [attr.aria-invalid]="isInvalid('email')"
+          [attr.aria-describedby]="isInvalid('email') ? 'login-email-error' : null"
+        />
+        @if (errorFor('email'); as error) {
+          <p id="login-email-error" class="c-field__error"><app-icon name="alert" /> {{ error }}</p>
+        }
+      </div>
+
+      <div class="c-field">
+        <label class="c-field__label" for="login-password">{{ 'LOGIN.PASSWORD' | t }}</label>
+        <div class="p-login__password">
+          <input
+            id="login-password"
+            class="c-field__control p-login__password-input"
+            dir="ltr"
+            formControlName="password"
+            autocomplete="current-password"
+            required
+            [attr.type]="passwordVisible() ? 'text' : 'password'"
+            [class.js-invalid]="isInvalid('password')"
+            [attr.aria-invalid]="isInvalid('password')"
+            [attr.aria-describedby]="isInvalid('password') ? 'login-password-error' : null"
+          />
+          <button
+            type="button"
+            class="p-login__reveal"
+            aria-controls="login-password"
+            [attr.aria-pressed]="passwordVisible()"
+            (click)="togglePassword()"
+          >
+            <app-icon name="eye" />
+            <span class="u-sr-only">{{ 'LOGIN.SHOW_PASSWORD' | t }}</span>
+          </button>
+        </div>
+        @if (errorFor('password'); as error) {
+          <p id="login-password-error" class="c-field__error"><app-icon name="alert" /> {{ error }}</p>
+        }
+      </div>
+
+      <div class="c-field__check">
+        <input id="login-remember" class="c-field__checkbox" type="checkbox" formControlName="remember" />
+        <label for="login-remember">{{ 'LOGIN.REMEMBER' | t }}</label>
+      </div>
+
+      <button type="submit" class="c-button">{{ 'LOGIN.SUBMIT' | t }}</button>
+    </form>
+
+    <p class="p-login__footer">
+      {{ 'LOGIN.NO_ACCOUNT' | t }}
+      <a routerLink="/contact">{{ 'LOGIN.CONTACT_LINK' | t }}</a>
+    </p>
+  </section>
+</div>

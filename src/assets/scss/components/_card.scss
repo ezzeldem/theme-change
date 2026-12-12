@@ -1,0 +1,49 @@
+@charset "UTF-8";
+
+// @dependencies: tools/functions/_px-to-rem.function.scss
+
+@use "../tools" as *;
+
+/// c-card — content card (Angular: app-card). Elements: __icon, __title, __text, __meta.
+.c-card {
+  display: flex;
+  flex-direction: column;
+  gap: px(12);
+  block-size: 100%;
+  padding: px(24);
+  border: 1px solid var(--neutral-200);
+  border-radius: px(12);
+  background-color: var(--neutral-25);
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: px(48);
+    block-size: px(48);
+    border-radius: px(12);
+    background-color: var(--main-50);
+    color: var(--main-700);
+    font-size: px(24);
+  }
+
+  &__title {
+    color: var(--neutral-900);
+    font-size: var(--fs-lg);
+    font-weight: var(--fw-700);
+    line-height: var(--lh-sm);
+  }
+
+  &__text {
+    color: var(--neutral-600);
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: px(8);
+    color: var(--neutral-600);
+    font-size: var(--fs-sm);
+  }
+}

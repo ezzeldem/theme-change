@@ -1,0 +1,39 @@
+@charset "UTF-8";
+
+// @dependencies: tools/functions/_px-to-rem.function.scss
+
+@use "tools" as *;
+
+.p-services {
+  &__steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, px(220)), 1fr));
+    gap: px(20);
+  }
+
+  &__step {
+    display: flex;
+    flex-direction: column;
+    gap: px(8);
+    padding: px(24);
+    border-block-start: px(4) solid var(--main-color);
+    border-radius: px(12);
+    background-color: var(--neutral-25);
+  }
+
+  &__step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: px(36);
+    block-size: px(36);
+    border-radius: 50%;
+    background-color: var(--main-100);
+    color: var(--main-900);
+    font-weight: var(--fw-700);
+  }
+
+  &__step-text {
+    color: var(--neutral-600);
+  }
+}

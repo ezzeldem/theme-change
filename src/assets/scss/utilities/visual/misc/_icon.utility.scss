@@ -1,0 +1,11 @@
+@charset "UTF-8";
+
+// Icon colour filters. A single-colour icon is saved black; these paint it in a theme colour. The filter values are per
+// client, in theme/colors/colors.base.theme.css.
+.u-filter-main-color {
+  filter: var(--filter-main-color);
+}
+
+.u-filter-secondary {
+  filter: var(--filter-secondary);
+}

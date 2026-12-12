@@ -1,0 +1,21 @@
+<app-page-hero titleKey="FAQ.TITLE" leadKey="FAQ.LEAD" />
+
+<div class="c-section">
+  <div class="p-faq__inner u-container">
+    <section class="p-faq__group" aria-labelledby="faq-general-title">
+      <h2 id="faq-general-title" class="p-faq__group-title">{{ 'FAQ.GENERAL_TITLE' | t }}</h2>
+      <app-accordion [items]="generalItems" />
+    </section>
+
+    <section class="p-faq__group" aria-labelledby="faq-services-title">
+      <h2 id="faq-services-title" class="p-faq__group-title">{{ 'FAQ.SERVICES_TITLE' | t }}</h2>
+      <app-accordion [items]="serviceItems" />
+    </section>
+
+    <aside class="p-faq__more" aria-labelledby="faq-more-title">
+      <h2 id="faq-more-title" class="p-faq__group-title">{{ 'FAQ.MORE_TITLE' | t }}</h2>
+      <p>{{ 'FAQ.MORE_TEXT' | t }}</p>
+      <a class="c-button" routerLink="/contact">{{ 'FAQ.MORE_LINK' | t }}</a>
+    </aside>
+  </div>
+</div>

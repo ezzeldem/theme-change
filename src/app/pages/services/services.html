@@ -1,0 +1,31 @@
+<app-page-hero titleKey="SERVICES.TITLE" leadKey="SERVICES.LEAD" />
+
+<section class="c-section" aria-labelledby="services-list-title">
+  <div class="u-container">
+    <div class="c-section__head">
+      <h2 id="services-list-title" class="c-section__title">{{ 'SERVICES.LIST_TITLE' | t }}</h2>
+    </div>
+    <div class="c-grid">
+      @for (service of services; track service.titleKey) {
+        <app-card [icon]="service.icon" [titleKey]="service.titleKey" [textKey]="service.textKey" />
+      }
+    </div>
+  </div>
+</section>
+
+<section class="c-section c-section-muted" aria-labelledby="services-process-title">
+  <div class="u-container">
+    <div class="c-section__head">
+      <h2 id="services-process-title" class="c-section__title">{{ 'SERVICES.PROCESS_TITLE' | t }}</h2>
+    </div>
+    <ol class="p-services__steps" role="list">
+      @for (step of steps; track step.titleKey; let index = $index) {
+        <li class="p-services__step">
+          <span class="p-services__step-number" aria-hidden="true">{{ index + 1 }}</span>
+          <h3 class="p-services__step-title">{{ step.titleKey | t }}</h3>
+          <p class="p-services__step-text">{{ step.textKey | t }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

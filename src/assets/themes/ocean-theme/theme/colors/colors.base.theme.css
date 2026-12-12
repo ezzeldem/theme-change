@@ -1,0 +1,19 @@
+@charset "UTF-8";
+
+/* colors.base.theme.css: the per-client seed values, the ONLY colour values that change between clients. The palette derives
+   every shade from them. Plain CSS, copied as it is and linked from index.html, so a theme is swapped after the build. */
+:root {
+  --hue: 188.4615;
+  --saturation: 40.2062%;
+  --lightness: 38.0392%;
+}
+:root {
+  --hue-2: 24.5815;
+  --saturation-2: 94.9791%;
+  --lightness-2: 53.1373%;
+}
+:root {
+  /* Icon filters: turn a black single-colour icon into a theme colour (u-filter-main-color, u-filter-secondary). */
+  --filter-main-color: brightness(0) saturate(100%) invert(46%) sepia(12%) saturate(1611%) hue-rotate(141deg) brightness(91%) contrast(92%);
+  --filter-secondary: brightness(0) saturate(100%) invert(49%) sepia(73%) saturate(2240%) hue-rotate(352deg) brightness(101%) contrast(95%);
+}
